@@ -1,0 +1,32 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T11:01:20+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "The current weather in London is 14°C and cloudy."
+        }
+      ],
+      "messageId": "gen-1796036480-vPojpBSxkaitbBzqjIE8"
+    }
+  ],
+  "responseId": "gen-1796036480-vPojpBSxkaitbBzqjIE8",
+  "modelId": "liquid/lfm-3-1.7b:free",
+  "createdAt": "2026-11-30T11:01:20+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 199,
+    "outputTokenCount": 77,
+    "totalTokenCount": 276,
+    "cachedInputTokenCount": 0,
+    "reasoningTokenCount": 63,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0,
+      "OutputTokenDetails.AudioTokenCount": 0,
+      "OutputTokenDetails.AcceptedPredictionTokenCount": 0,
+      "OutputTokenDetails.RejectedPredictionTokenCount": 0
+    }
+  }
+}

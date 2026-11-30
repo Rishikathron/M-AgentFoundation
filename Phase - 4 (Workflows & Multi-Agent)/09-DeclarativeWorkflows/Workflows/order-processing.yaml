@@ -1,0 +1,79 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Demo 1 — a workflow defined ONLY in YAML (no C# graph, no LLM).
+# Shows: variables, Power Fx expressions (=...), if/else (ConditionGroup),
+#        Foreach loop, a retry loop built with GotoAction, and SendActivity.
+# Expressions start with "=". Text with {Local.X} is a template.
+# ─────────────────────────────────────────────────────────────────────────────
+kind: workflow
+trigger:
+  kind: OnConversationStart
+  id: order_processing
+  actions:
+
+    # 1) Read the user's message (an order amount) into a variable.
+    - kind: SetVariable
+      id: read_amount
+      variable: Local.Amount
+      value: =Value(System.LastMessageText)
+
+    # 2) Business rules: first matching condition wins, otherwise elseActions.
+    - kind: ConditionGroup
+      id: approval_rules
+      conditions:
+        - id: rule_cfo
+          condition: =Local.Amount > 1000
+          actions:
+            - kind: SendActivity
+              id: say_cfo
+              activity: "Order of {Local.Amount} needs CFO approval."
+        - id: rule_manager
+          condition: =Local.Amount > 100
+          actions:
+            - kind: SendActivity
+              id: say_manager
+              activity: "Order of {Local.Amount} needs manager approval."
+      elseActions:
+        - kind: SendActivity
+          id: say_auto
+          activity: "Order of {Local.Amount} auto-approved."
+
+    # 3) Loop over a list with Foreach.
+    - kind: SetVariable
+      id: set_steps
+      variable: Local.Steps
+      value: =["validate", "reserve stock", "charge card", "ship"]
+    - kind: Foreach
+      id: run_steps
+      items: =Local.Steps
+      value: Local.Step
+      index: Local.StepIndex
+      actions:
+        - kind: SendActivity
+          id: say_step
+          activity: "Step: {Local.Step}"
+
+    # 4) A retry loop: GotoAction jumps back to an earlier action id.
+    - kind: SetVariable
+      id: init_attempt
+      variable: Local.Attempt
+      value: =0
+    - kind: SetVariable
+      id: payment_attempt
+      variable: Local.Attempt
+      value: =Local.Attempt + 1
+    - kind: ConditionGroup
+      id: payment_result
+      conditions:
+        - id: payment_failed
+          condition: =Local.Attempt < 3
+          actions:
+            - kind: SendActivity
+              id: say_retry
+              activity: "Payment attempt {Local.Attempt} failed, retrying..."
+            - kind: GotoAction
+              id: goto_retry
+              actionId: payment_attempt
+      elseActions:
+        - kind: SendActivity
+          id: say_paid
+          activity: "Payment succeeded on attempt {Local.Attempt}."

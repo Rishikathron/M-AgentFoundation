@@ -1,0 +1,51 @@
+### Start the service first:
+###   dotnet run --project "Phase - 7 (Hosting & Deployment)\01-AspNetCoreHosting" -- --serve
+@base = http://127.0.0.1:5300
+@key = dev-key-123
+
+### Health probes (no key)
+GET {{base}}/health/live
+
+###
+GET {{base}}/health/ready
+
+### Custom REST endpoint
+POST {{base}}/agents/support/chat
+X-Api-Key: {{key}}
+Content-Type: application/json
+
+{ "message": "Where is ORD-1001?" }
+
+### Continue a conversation: paste the conversationId from the previous reply
+POST {{base}}/agents/support/chat
+X-Api-Key: {{key}}
+Content-Type: application/json
+
+{ "message": "What was my order again?", "conversationId": "PASTE-ID-HERE" }
+
+### Streaming (Server-Sent Events)
+POST {{base}}/agents/support/stream
+X-Api-Key: {{key}}
+Content-Type: application/json
+
+{ "message": "Explain your refund policy briefly." }
+
+### OpenAI Responses API
+POST {{base}}/support/v1/responses
+Authorization: Bearer {{key}}
+Content-Type: application/json
+
+{ "model": "support", "input": "Where is ORD-1002?" }
+
+### OpenAI Chat Completions API
+POST {{base}}/support/v1/chat/completions
+Authorization: Bearer {{key}}
+Content-Type: application/json
+
+{ "model": "support", "messages": [ { "role": "user", "content": "Where is ORD-1002?" } ] }
+
+### No key → 401
+POST {{base}}/agents/support/chat
+Content-Type: application/json
+
+{ "message": "hi" }

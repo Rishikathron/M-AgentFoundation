@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Shared helpers used by every lesson:
+      * AIConfig   - reads endpoint/model from MafStarterChat/appsettings.json and the API key
+                     from MafStarterChat's user secrets (or the OPENROUTER_API_KEY env var)
+      * AIClients  - builds IChatClient / IEmbeddingGenerator for OpenRouter
+      * Ui         - small console helpers so every lesson prints the same way
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Agents.AI.OpenAI" Version="1.28.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="10.0.0" />
+    <PackageReference Include="OllamaSharp" Version="5.4.16" />
+    <PackageReference Include="Qdrant.Client" Version="1.17.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Single source of truth for endpoint/model: the starter project's settings (no secrets in this file). -->
+    <None Include="..\..\MafStarterChat\appsettings.json" Link="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="retrievalsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

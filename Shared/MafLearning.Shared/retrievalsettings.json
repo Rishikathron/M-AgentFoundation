@@ -1,0 +1,11 @@
+{
+  "Qdrant": {
+    "Endpoint": "http://localhost:6334",
+    "CollectionPrefix": "maf_learning"
+  },
+  "RetrievalEmbeddings": {
+    "Endpoint": "http://localhost:11434",
+    "Model": "all-minilm:l6-v2",
+    "Dimensions": 384
+  }
+}

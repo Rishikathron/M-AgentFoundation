@@ -1,0 +1,29 @@
+### Phase 7 · 04 — Foundry hosted-agent contract (run with:  dotnet run -- --serve)
+@base = http://localhost:8088
+
+### Readiness probe (Foundry polls this)
+GET {{base}}/readiness
+
+### 1) Simple request
+POST {{base}}/responses
+Content-Type: application/json
+
+{ "input": "Hi, my name is Asha.", "stream": false }
+
+### 2) Continue the conversation: paste the "id" from the previous response
+POST {{base}}/responses
+Content-Type: application/json
+
+{ "input": "What's my name?", "previous_response_id": "PASTE_RESPONSE_ID" }
+
+### 3) Tool call executed inside the host
+POST {{base}}/responses
+Content-Type: application/json
+
+{ "input": "Where is order 1042?" }
+
+### 4) Streaming (server-sent events)
+POST {{base}}/responses
+Content-Type: application/json
+
+{ "input": "Tell me about hosted agents", "stream": true }

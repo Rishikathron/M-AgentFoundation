@@ -1,0 +1,37 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T11:16:42+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "functionCall",
+          "name": "GetOrderStatus",
+          "arguments": {
+            "orderId": "7731"
+          },
+          "informationalOnly": false,
+          "callId": "call_2d1b8ef396d14e868d5c0713"
+        }
+      ],
+      "messageId": "gen-1796037402-dr6QZWu5SwTB8a8yUqmO"
+    }
+  ],
+  "responseId": "gen-1796037402-dr6QZWu5SwTB8a8yUqmO",
+  "modelId": "liquid/lfm-3-1.7b:free",
+  "createdAt": "2026-11-30T11:16:42+00:00",
+  "finishReason": "tool_calls",
+  "usage": {
+    "inputTokenCount": 112,
+    "outputTokenCount": 85,
+    "totalTokenCount": 197,
+    "cachedInputTokenCount": 0,
+    "reasoningTokenCount": 65,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0,
+      "OutputTokenDetails.AudioTokenCount": 0,
+      "OutputTokenDetails.AcceptedPredictionTokenCount": 0,
+      "OutputTokenDetails.RejectedPredictionTokenCount": 0
+    }
+  }
+}

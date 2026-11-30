@@ -1,0 +1,32 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T11:12:13+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "The current weather in Oslo is -3°C with snow falling."
+        }
+      ],
+      "messageId": "gen-1796037133-nF9bkJnqeeQZ6FPRfwGf"
+    }
+  ],
+  "responseId": "gen-1796037133-nF9bkJnqeeQZ6FPRfwGf",
+  "modelId": "liquid/lfm-3-1.7b:free",
+  "createdAt": "2026-11-30T11:12:13+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 134,
+    "outputTokenCount": 61,
+    "totalTokenCount": 195,
+    "cachedInputTokenCount": 0,
+    "reasoningTokenCount": 47,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0,
+      "OutputTokenDetails.AudioTokenCount": 0,
+      "OutputTokenDetails.AcceptedPredictionTokenCount": 0,
+      "OutputTokenDetails.RejectedPredictionTokenCount": 0
+    }
+  }
+}

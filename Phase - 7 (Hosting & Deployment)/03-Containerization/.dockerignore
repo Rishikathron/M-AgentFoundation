@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+.env
+README.md
+verify.ps1
+docker-compose.yml
+nginx.conf
+requests.http

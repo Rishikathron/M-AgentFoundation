@@ -1,0 +1,68 @@
+<Solution>
+  <Folder Name="/Phase - 1 (Core Agents)/">
+    <Project Path="Phase - 1 (Core Agents)/01-FirstAgent/FirstAgent.csproj" />
+    <Project Path="Phase - 1 (Core Agents)/02-AgentSessions/AgentSessions.csproj" />
+    <Project Path="Phase - 1 (Core Agents)/03-Streaming/Streaming.csproj" />
+    <Project Path="Phase - 1 (Core Agents)/04-FunctionTools/FunctionTools.csproj" />
+    <Project Path="Phase - 1 (Core Agents)/05-StructuredOutput/StructuredOutput.csproj" />
+  </Folder>
+  <Folder Name="/Phase - 2 (Engineering Layer)/">
+    <Project Path="Phase - 2 (Engineering Layer)/01-Middleware/Middleware.csproj" />
+    <Project Path="Phase - 2 (Engineering Layer)/02-DependencyInjection/DependencyInjection.csproj" />
+    <Project Path="Phase - 2 (Engineering Layer)/03-ChatHistoryManagement/ChatHistoryManagement.csproj" />
+    <Project Path="Phase - 2 (Engineering Layer)/04-MemoryContextProviders/MemoryContextProviders.csproj" />
+    <Project Path="Phase - 2 (Engineering Layer)/05-HumanInTheLoop/HumanInTheLoop.csproj" />
+    <Project Path="Phase - 2 (Engineering Layer)/06-SecurityAndTenantIsolation/SecurityAndTenantIsolation.csproj" />
+    <Project Path="Phase - 2 (Engineering Layer)/07-CustomExtensibility/CustomExtensibility.csproj" />
+    <Project Path="Phase - 2 (Engineering Layer)/08-MultimodalAgents/MultimodalAgents.csproj" />
+  </Folder>
+  <Folder Name="/Phase - 3 (Knowledge Layer)/">
+    <Project Path="Phase - 3 (Knowledge Layer)/01-RAG-VectorSearch/RagVectorSearch.csproj" />
+    <Project Path="Phase - 3 (Knowledge Layer)/02-AgenticRAG/AgenticRag.csproj" />
+  </Folder>
+  <Folder Name="/Phase - 4 (Workflows &amp; Multi-Agent)/">
+    <Project Path="Phase - 4 (Workflows &amp; Multi-Agent)/01-WorkflowBasics/WorkflowBasics.csproj" />
+    <Project Path="Phase - 4 (Workflows &amp; Multi-Agent)/02-SequentialConcurrent/SequentialConcurrent.csproj" />
+    <Project Path="Phase - 4 (Workflows &amp; Multi-Agent)/03-HandoffAndGroupChat/HandoffAndGroupChat.csproj" />
+    <Project Path="Phase - 4 (Workflows &amp; Multi-Agent)/04-AgentAsTool/AgentAsTool.csproj" />
+    <Project Path="Phase - 4 (Workflows &amp; Multi-Agent)/05-WorkflowCheckpointHITL/WorkflowCheckpointHITL.csproj" />
+    <Project Path="Phase - 4 (Workflows &amp; Multi-Agent)/06-ConditionalRouting/ConditionalRouting.csproj" />
+    <Project Path="Phase - 4 (Workflows &amp; Multi-Agent)/07-WorkflowLoops/WorkflowLoops.csproj" />
+    <Project Path="Phase - 4 (Workflows &amp; Multi-Agent)/08-SharedState/SharedState.csproj" />
+    <Project Path="Phase - 4 (Workflows &amp; Multi-Agent)/09-DeclarativeWorkflows/DeclarativeWorkflows.csproj" />
+    <Project Path="Phase - 4 (Workflows &amp; Multi-Agent)/10-DynamicAgentSelection/DynamicAgentSelection.csproj" />
+  </Folder>
+  <Folder Name="/Phase - 5 (Ecosystem Layer)/">
+    <Project Path="Phase - 5 (Ecosystem Layer)/MCP/McpClient/McpClient.csproj" />
+    <Project Path="Phase - 5 (Ecosystem Layer)/MCP/McpServer/McpServer.csproj" />
+    <Project Path="Phase - 5 (Ecosystem Layer)/A2A/A2AServer/A2AServer.csproj" />
+    <Project Path="Phase - 5 (Ecosystem Layer)/A2A/A2AClient/A2AClient.csproj" />
+  </Folder>
+  <Folder Name="/Phase - 6 (Operational Layer)/">
+    <Project Path="Phase - 6 (Operational Layer)/01-Observability/Observability.csproj" />
+    <Project Path="Phase - 6 (Operational Layer)/02-GuardRails/GuardRails.csproj" />
+    <Project Path="Phase - 6 (Operational Layer)/03-Evaluation-Quality/EvaluationQuality.csproj" />
+    <Project Path="Phase - 6 (Operational Layer)/04-Evaluation-AgentBehavior/EvaluationAgentBehavior.csproj" />
+    <Project Path="Phase - 6 (Operational Layer)/05-DevUI-Debugging/DevUI-Debugging.csproj" />
+    <Project Path="Phase - 6 (Operational Layer)/06-Testing-MockLLMs/Testing-MockLLMs.csproj" />
+    <Project Path="Phase - 6 (Operational Layer)/07-Reliability/Reliability.csproj" />
+    <Project Path="Phase - 6 (Operational Layer)/08-RateLimiting-CostTracking/RateLimitingCostTracking.csproj" />
+    <Project Path="Phase - 6 (Operational Layer)/09-Caching/Caching.csproj" />
+    <Project Path="Phase - 6 (Operational Layer)/10-LLMGateway/LLMGateway.csproj" />
+    <Project Path="Phase - 6 (Operational Layer)/11-EvaluationHarness/EvaluationHarness.csproj" />
+  </Folder>
+  <Folder Name="/Phase - 7 (Hosting &amp; Deployment)/">
+    <Project Path="Phase - 7 (Hosting &amp; Deployment)/01-AspNetCoreHosting/AspNetCoreHosting.csproj" />
+    <Project Path="Phase - 7 (Hosting &amp; Deployment)/02-SessionsAndScaling/SessionsAndScaling.csproj" />
+    <Project Path="Phase - 7 (Hosting &amp; Deployment)/03-Containerization/AgentService.csproj" />
+    <Project Path="Phase - 7 (Hosting &amp; Deployment)/04-FoundryHostedAgents/FoundryHostedAgents.csproj" />
+  </Folder>
+  <Folder Name="/Phase - 8 (Advanced Enterprise)/">
+    <Project Path="Phase - 8 (Advanced Enterprise)/01-CrashRecovery/CrashRecovery.csproj" />
+    <Project Path="Phase - 8 (Advanced Enterprise)/02-DurableAgents/DurableAgents.csproj" />
+    <Project Path="Phase - 8 (Advanced Enterprise)/03-ProductionCaseStudy/ProductionCaseStudy.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="Shared/MafLearning.Shared/MafLearning.Shared.csproj" />
+  </Folder>
+</Solution>

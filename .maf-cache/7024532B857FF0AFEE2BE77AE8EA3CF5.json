@@ -1,0 +1,32 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T11:00:48+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "Order 1002 (Headphones) has been shipped and is expected to arrive on Friday."
+        }
+      ],
+      "messageId": "gen-1796036448-beV76ucIUFky3S85z71c"
+    }
+  ],
+  "responseId": "gen-1796036448-beV76ucIUFky3S85z71c",
+  "modelId": "liquid/lfm-3-1.7b:free",
+  "createdAt": "2026-11-30T11:00:48+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 231,
+    "outputTokenCount": 69,
+    "totalTokenCount": 300,
+    "cachedInputTokenCount": 0,
+    "reasoningTokenCount": 49,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0,
+      "OutputTokenDetails.AudioTokenCount": 0,
+      "OutputTokenDetails.AcceptedPredictionTokenCount": 0,
+      "OutputTokenDetails.RejectedPredictionTokenCount": 0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "messages": [
+    {
+      "createdAt": "2026-11-30T11:05:03+00:00",
+      "role": "assistant",
+      "contents": [
+        {
+          "$type": "text",
+          "text": "According to the Contoso product documentation found via **SearchProducts**, the Contoso X200 headphones provide **40\u202Fhours of battery life** (they also feature ANC and USB‑C fast charging)."
+        }
+      ],
+      "messageId": "gen-1796036703-bGI30hq0r12KxoO8qMeu"
+    }
+  ],
+  "responseId": "gen-1796036703-bGI30hq0r12KxoO8qMeu",
+  "modelId": "liquid/lfm-3-1.7b:free",
+  "createdAt": "2026-11-30T11:05:03+00:00",
+  "finishReason": "stop",
+  "usage": {
+    "inputTokenCount": 302,
+    "outputTokenCount": 250,
+    "totalTokenCount": 552,
+    "cachedInputTokenCount": 0,
+    "reasoningTokenCount": 207,
+    "additionalCounts": {
+      "InputTokenDetails.AudioTokenCount": 0,
+      "OutputTokenDetails.AudioTokenCount": 0,
+      "OutputTokenDetails.AcceptedPredictionTokenCount": 0,
+      "OutputTokenDetails.RejectedPredictionTokenCount": 0
+    }
+  }
+}

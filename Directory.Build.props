@@ -1,0 +1,12 @@
+<Project>
+  <!-- Shared settings for every learning project in this workspace. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <NuGetAudit>false</NuGetAudit>
+    <!-- Several Agent Framework / evaluation APIs are marked experimental. -->
+    <NoWarn>$(NoWarn);MEAI001;MAAI001;OPENAI001;MAAIW001;AIEVAL001</NoWarn>
+  </PropertyGroup>
+</Project>

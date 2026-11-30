@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\MafLearning.Shared\MafLearning.Shared.csproj" />
+    <!-- InMemoryAgentSessionStore / AgentSessionStoreKey partitions for tenant-scoped sessions. -->
+    <PackageReference Include="Microsoft.Agents.AI.Hosting" Version="1.28.0-preview.261106.1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\MafLearning.Shared\MafLearning.Shared.csproj" />
+    <PackageReference Include="Polly.Core" Version="8.6.4" />
+  </ItemGroup>
+</Project>

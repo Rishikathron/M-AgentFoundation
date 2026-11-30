@@ -1,0 +1,49 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Demo 2 — YAML that orchestrates AGENTS (same shape as a Foundry portal workflow).
+# InvokeAzureAgent calls an agent BY NAME; the C# host decides which real agent
+# that name maps to (here: local MAF agents via LocalAgentProvider).
+# responseObject = the agent's JSON answer parsed into a record → use it in conditions.
+# ─────────────────────────────────────────────────────────────────────────────
+kind: workflow
+trigger:
+  kind: OnConversationStart
+  id: support_triage
+  actions:
+
+    - kind: InvokeAzureAgent
+      id: triage
+      agent:
+        name: TriageAgent
+      conversationId: =System.ConversationId
+      input:
+        messages: =System.LastMessage
+      output:
+        autoSend: false
+        messages: Local.TriageText
+        responseObject: Local.Triage
+
+    - kind: ConditionGroup
+      id: route
+      conditions:
+        - id: low_confidence
+          condition: =Local.Triage.confidence < 0.6
+          actions:
+            - kind: SendActivity
+              id: ask_details
+              activity: "Not sure what you need (category {Local.Triage.category}). A human will contact you."
+        - id: billing
+          condition: =Local.Triage.category = "Billing"
+          actions:
+            - kind: SendActivity
+              id: escalate_billing
+              activity: "Billing issue → escalated to the billing team."
+      elseActions:
+        - kind: InvokeAzureAgent
+          id: resolve
+          agent:
+            name: ResolutionAgent
+          conversationId: =System.ConversationId
+          input:
+            messages: =System.LastMessage
+          output:
+            autoSend: true
