@@ -2,6 +2,8 @@
 
 > Part of the MAF learning path. See the [roadmap](../../README.md) and [API cheat sheet](../../CHEATSHEET.md).
 
+**Package status:** the MAF hosting integration uses `Microsoft.Agents.AI.Hosting` `1.28.0-preview.261106.1`. It is preview; pin the version and revalidate on upgrades.
+
 Every earlier lesson taught **one** concern on its own. This capstone puts them together in **one ASP.NET Core service**, the way a real multi-tenant SaaS agent is built.
 
 It is a customer-support agent that looks up orders and issues refunds for several companies (tenants). The tenants share the same servers, but each has its own:

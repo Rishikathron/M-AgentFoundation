@@ -2,6 +2,8 @@
 
 > Part of the MAF learning path. See the [roadmap](../../README.md) and [API cheat sheet](../../CHEATSHEET.md).
 
+**Package status:** the MAF hosting integration is `Microsoft.Agents.AI.Hosting` `1.28.0-preview.261106.1`. It is preview; pin the version and revalidate on upgrades.
+
 In P7·01 you hosted an agent in ASP.NET Core. In P7·02 you made it stateless by keeping sessions in Redis.
 This lesson packs that agent into a **Docker image** and runs **2 replicas behind a load balancer**, the same layout
 you would use in Azure Container Apps or Kubernetes.

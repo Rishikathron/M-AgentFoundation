@@ -26,6 +26,13 @@ Files:
 - [Program.cs](./Program.cs): the demos, prompt versions and simulated model.
 - [dataset.jsonl](./dataset.jsonl): the test cases.
 
+## What is and is not being evaluated
+
+- **Default/offline mode:** `SimulatedModel` deliberately produces repeatable v1/v2 behavior so the harness, scorecard, regression detection, and CI gate can be studied without quota. It does **not** evaluate real LLM reasoning.
+- **`--live`:** runs the support agent with the configured model against the same dataset. Outputs may vary and use provider quota.
+- **`--judge`:** adds a separate LLM-as-judge call for a small sample. It is not a replacement for task-specific checks, and it can be wrong.
+- **Production level:** use representative, versioned data; combine deterministic safety/task metrics with sampled judge evaluation; calibrate thresholds against human review and monitor drift.
+
 ## Lessons the output teaches
 
 - v2's **F1 went up** while correctness went down. Similarity metrics alone are misleading; combine them with task checks (tool use, required facts, safety).

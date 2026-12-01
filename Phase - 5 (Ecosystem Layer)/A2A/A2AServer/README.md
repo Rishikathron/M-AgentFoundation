@@ -11,6 +11,8 @@
 
 This is a loopback-only learning server with no authentication. Do not expose it to a network without authentication, authorization, tenant isolation, and TLS. A2A `contextId`/`taskId` are conversation identifiers, not credentials.
 
+**Package status:** this lesson uses `Microsoft.Agents.AI.A2A` and `Microsoft.Agents.AI.Hosting.A2A.AspNetCore` `1.28.0-preview.261106.1`. These are preview integration packages; pin versions and revalidate when upgrading.
+
 ## Run
 
 Start the deterministic server for protocol verification:

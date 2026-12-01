@@ -4,6 +4,7 @@
 > Every lesson starts with a boxed header: **what you know from SK → what changes in MAF → the demos**.
 
 - 📘 API quick reference: [CHEATSHEET.md](./CHEATSHEET.md)
+- 🧠 Companion conceptual curriculum: [Agent Intelligence & System Design](./Agent%20Intelligence%20%26%20System%20Design/README.md)
 - 🧩 Open everything at once: `MafLearning.slnx` (VS 2022 17.13+ / VS Code C# Dev Kit / `dotnet build MafLearning.slnx`)
 
 ---
@@ -20,7 +21,7 @@
 | **2 · Engineering Layer** | 01 | [Middleware](./Phase%20-%202%20(Engineering%20Layer)/01-Middleware) | Agent-run, function and chat-client middleware | Filters |
 | | 02 | [DependencyInjection](./Phase%20-%202%20(Engineering%20Layer)/02-DependencyInjection) | Agents + tools from DI, keyed agents | `AddKernel`, DI plugins |
 | | 03 | [ChatHistoryManagement](./Phase%20-%202%20(Engineering%20Layer)/03-ChatHistoryManagement) | Chat-history providers, reducers (truncate / summarize) | `ChatHistoryReducer`, token budgeting |
-| | 04 | [MemoryContextProviders](./Phase%20-%202%20(Engineering%20Layer)/04-MemoryContextProviders) | `AIContextProvider` long-term memory | Memory / `IMemoryStore` |
+| | 04 | [MemoryContextProviders](./Phase%20-%202%20(Engineering%20Layer)/04-MemoryContextProviders) | `AIContextProvider`; regex baseline + opt-in structured LLM extraction | Memory / `IMemoryStore` |
 | | 05 | [HumanInTheLoop](./Phase%20-%202%20(Engineering%20Layer)/05-HumanInTheLoop) | `ApprovalRequiredAIFunction` tool approvals | Auto-function-invocation filter |
 | | 06 | [SecurityAndTenantIsolation](./Phase%20-%202%20(Engineering%20Layer)/06-SecurityAndTenantIsolation) | Authentication → user context, least-privilege tools per role, function-level authorization + audit, tenant-partitioned sessions, indirect prompt injection *(offline)* | Function filters + your own auth |
 | | 07 | [CustomExtensibility](./Phase%20-%202%20(Engineering%20Layer)/07-CustomExtensibility) | Custom `DelegatingChatClient`, `AIContextProvider`, `DelegatingAIAgent`, an `AIAgent` from scratch *(offline)* | Custom `IChatCompletionService`, filters |
@@ -63,6 +64,22 @@
 **Suggested order:** go top to bottom. Phases 1–2 are the foundation.
 - Inside every lesson, the demos go from **easy → production-grade**.
 - Lessons marked *(offline)* use scripted fake models (`ScriptedChatClient`), so they always run and cost nothing. Add `--live` where offered to use the real model.
+
+## 🧠 Companion track: agent intelligence and system design
+
+The eight implementation phases teach **how to build with MAF**. The companion [Agent Intelligence & System Design track](./Agent%20Intelligence%20%26%20System%20Design/README.md) teaches **why agent systems behave as they do**: reasoning patterns, planning, tool selection, memory, autonomy, failure analysis, multi-agent coordination, and evaluation. It links every concept to existing code lessons and includes a small experiment in each topic. It does not add another implementation phase.
+
+## 🧪 Reading the examples: deterministic, LLM-driven, production-oriented
+
+Hard-coded behavior is not automatically outdated. The repository deliberately keeps deterministic examples for mechanics that should be repeatable, testable, or safe. Where model judgment is the subject, an LLM-driven mode is provided or identified separately.
+
+| Level | What it demonstrates | Examples |
+|---|---|---|
+| 1. Deterministic baseline | Clear behavior without provider variability; useful for learning control flow and regression tests | P2·04 default, P4·01 workflow mechanics, P4·07 guessing loop, P4·10 keyword router, P6·11 simulated evaluation, P8·02 default |
+| 2. LLM-powered behavior | Model-generated routing, reflection, memory extraction, or responses | P2·04 `--llm-memory`, P4·07 `--live`, P4·10 `--live`, P6·11 `--live`, selected P7 demos, P8·02 `--live` |
+| 3. Production-oriented policy | The model proposes or generates; application code validates, authorizes, limits, measures, and records the result | P4·10 allow-listed routing, P2·04 validated/untrusted memory values (with production requirements documented), P6·07 reliability and P8·03 capstone |
+
+This is not a claim that every demo is production-ready. Each lesson README describes whether its fake is an intentional offline stand-in, whether its live mode exercises genuine model behavior, and what remains for production. The offline evaluation model in P6·11 demonstrates the harness—not real-model quality.
 
 ### 🎯 AI-engineer topic → lesson
 
@@ -165,7 +182,7 @@ docker run -d --name maf-dts -p 8080:8080 -p 8082:8082 mcr.microsoft.com/dts/dts
 ### Configuration
 
 - `Shared/MafLearning.Shared` reads **the same settings as `MafStarterChat`**: `MafStarterChat/appsettings.json` → `AI:Endpoint`, `AI:Model` (non-secret defaults only).
-- The **API key is never in a file in this repo**. It comes from MafStarterChat's **user secrets** (shared by the starter chat and every lesson) or the `OPENROUTER_API_KEY` environment variable:
+- A **live model call** needs an API key, which is never stored in this repo. It comes from MafStarterChat's **user secrets** (shared by the starter chat and every lesson) or the `OPENROUTER_API_KEY` environment variable. Deterministic fake-model lessons can run without a key:
 
   ```powershell
   dotnet user-secrets set OPENROUTER_API_KEY (Read-Host 'OpenRouter API key') --project .\MafStarterChat\MafStarterChat.csproj
@@ -181,6 +198,19 @@ docker run -d --name maf-dts -p 8080:8080 -p 8082:8082 mcr.microsoft.com/dts/dts
 - Phase 3 creates separate `maf_learning_*` collections, never deletes existing
   SK collections, and performs ranking/filtering in Qdrant. Its embedding calls
   are local, not the OpenRouter embedding helper's `AI:EmbeddingModel`.
+
+### Package version status
+
+Checked against NuGet package version indexes on **2026-11-30**:
+
+| Package family | Version used | Status |
+|---|---:|---|
+| `Microsoft.Agents.AI.OpenAI`, `Microsoft.Agents.AI.Workflows`, `Microsoft.Agents.AI.Workflows.Declarative` | `1.28.0` | Latest stable listed |
+| `Microsoft.Agents.AI.DurableTask` | `1.16.0` | Latest stable listed |
+| `Microsoft.Agents.AI.Hosting`, `Microsoft.Agents.AI.DevUI`, `Microsoft.Agents.AI.A2A`, `Microsoft.Agents.AI.Hosting.A2A.AspNetCore`, `Microsoft.Agents.AI.Foundry.Hosting` | `1.28.0-preview.261106.1` | Preview integration packages |
+| `Microsoft.Agents.AI.Hosting.OpenAI` | `1.28.0-alpha.261106.1` | Alpha integration package |
+
+The preview/alpha labels are intentional and are called out in the relevant lessons; pin versions and revalidate when upgrading. This checks the listed MAF packages, **not every third-party dependency** in the full dependency graph.
 
 Verify retrieval using real local services without a remote chat-model request:
 
@@ -208,6 +238,7 @@ M-Agent Framework/
 ├─ Directory.Build.props          net10.0, nullable, shared NoWarn for preview APIs
 ├─ MafLearning.slnx               all lessons, grouped by phase
 ├─ CHEATSHEET.md                  API quick reference
+├─ Agent Intelligence & System Design/  conceptual track · experiments
 ├─ Shared/MafLearning.Shared/     clients · disk cache · fake models · Qdrant store · local infra checks · UI
 ├─ Phase - 1 (Core Agents)/       01..05
 ├─ Phase - 2 (Engineering Layer)/ 01..08

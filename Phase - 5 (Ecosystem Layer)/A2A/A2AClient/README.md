@@ -11,6 +11,8 @@
 
 The discovery-only run makes no model request. `--verify` sends both a MAF and a raw SDK request to a server started with `--offline`; `--live` runs model-backed sessions, streaming and tool composition.
 
+**Package status:** this lesson uses `Microsoft.Agents.AI.A2A` `1.28.0-preview.261106.1`. It is a preview integration package, not a stable MAF API; pin it and revalidate on upgrades.
+
 ## Run
 
 Terminal 1:

@@ -36,6 +36,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
 Ui.Title("Phase 8 · 02 — Durable agents (Durable Task Scheduler)");
+bool live = args.Contains("--live", StringComparer.OrdinalIgnoreCase);
+Ui.Info($"Agent behavior: {(live ? "real configured LLM (--live)" : "scripted offline fakes")}");
 await LocalInfra.RequireAsync("Durable Task Scheduler emulator", "localhost", 8080, LocalInfra.DtsDocker);
 Ui.Info($"Scheduler: {LocalInfra.DurableTaskSchedulerConnectionString}   ·   dashboard: http://localhost:8082");
 
@@ -54,7 +56,7 @@ await Ui.RunDemosAsync(
 // the scheduler, a worker runs the agent, and the history is stored in a durable entity.
 async Task DurableSessionAsync()
 {
-    using IHost host = await DurableHost.StartAsync(o => o.AddAIAgent(Agents.Concierge(), timeToLive: TimeSpan.FromHours(1)));
+    using IHost host = await DurableHost.StartAsync(o => o.AddAIAgent(Agents.Concierge(live), timeToLive: TimeSpan.FromHours(1)));
 
     AIAgent concierge = host.Services.GetDurableAgentProxy("Concierge");
     AgentSession session = await concierge.CreateSessionAsync();
@@ -75,7 +77,7 @@ async Task DurableSessionAsync()
 async Task HostRestartAsync()
 {
     string savedSession;
-    using (IHost host1 = await DurableHost.StartAsync(o => o.AddAIAgent(Agents.Concierge())))
+    using (IHost host1 = await DurableHost.StartAsync(o => o.AddAIAgent(Agents.Concierge(live))))
     {
         AIAgent concierge = host1.Services.GetDurableAgentProxy("Concierge");
         AgentSession session = await concierge.CreateSessionAsync();
@@ -87,7 +89,7 @@ async Task HostRestartAsync()
     }
     Ui.Warn($"Host 1 stopped. The caller only kept: {savedSession}");
 
-    using IHost host2 = await DurableHost.StartAsync(o => o.AddAIAgent(Agents.Concierge()));
+    using IHost host2 = await DurableHost.StartAsync(o => o.AddAIAgent(Agents.Concierge(live)));
     AIAgent restarted = host2.Services.GetDurableAgentProxy("Concierge");
     AgentSession resumed = await restarted.DeserializeSessionAsync(JsonDocument.Parse(savedSession).RootElement);
 
@@ -101,7 +103,7 @@ async Task HostRestartAsync()
 async Task ChainingAsync()
 {
     using IHost host = await DurableHost.StartAsync(
-        o => { o.AddAIAgent(Agents.Writer()); o.AddAIAgent(Agents.Editor()); },
+        o => { o.AddAIAgent(Agents.Writer(live)); o.AddAIAgent(Agents.Editor(live)); },
         tasks => tasks.AddOrchestratorFunc<string, string>("WriteAndEdit", async (context, topic) =>
         {
             DurableAIAgent writer = context.GetAgent("Writer");
@@ -123,7 +125,7 @@ async Task FanOutAsync()
 {
     string[] reviewers = ["SecurityReviewer", "PerformanceReviewer", "StyleReviewer"];
     using IHost host = await DurableHost.StartAsync(
-        o => { foreach (string name in reviewers) o.AddAIAgent(Agents.Reviewer(name)); },
+        o => { foreach (string name in reviewers) o.AddAIAgent(Agents.Reviewer(name, live)); },
         tasks => tasks.AddOrchestratorFunc<string, string>("ReviewCode", async (context, code) =>
         {
             Task<AgentResponse>[] reviews = [.. reviewers.Select(async name =>
@@ -147,7 +149,7 @@ async Task HumanApprovalAsync()
 {
     int publishAttempts = 0;
     using IHost host = await DurableHost.StartAsync(
-        o => o.AddAIAgent(Agents.Writer()),
+        o => o.AddAIAgent(Agents.Writer(live)),
         tasks =>
         {
             tasks.AddOrchestratorFunc<string, string>("PublishWithApproval", async (context, topic) =>

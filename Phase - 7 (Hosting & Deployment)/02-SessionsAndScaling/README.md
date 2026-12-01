@@ -2,6 +2,8 @@
 
 > Part of the MAF learning path for Semantic Kernel developers. See the [roadmap](../../README.md) and [API cheat sheet](../../CHEATSHEET.md).
 
+**Package status:** `Microsoft.Agents.AI.Hosting` `1.28.0-preview.261106.1` is used for the hosting/session integration. It is preview; pin the version and revalidate on upgrades.
+
 Production runs **several instances** of the agent service behind a load balancer. Any request can land on any instance, so conversations must live in a **shared session store**, not in process memory. This lesson starts real ASP.NET Core instances in one process, puts a round-robin load balancer in front of them, and uses Redis as the store.
 
 ## What this lesson teaches

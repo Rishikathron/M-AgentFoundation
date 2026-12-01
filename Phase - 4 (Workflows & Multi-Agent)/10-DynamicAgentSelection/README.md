@@ -10,7 +10,13 @@
 - Why tenant authorization must be enforced by the registry/resolver and never delegated to a prompt.
 - Difference from lesson 03: this is runtime selection from a registry, not round-robin chat or model-directed handoff.
 
-The default demo is offline. The model-backed router and selected agents run with `--live`.
+## Three levels
+
+1. **Deterministic baseline:** keyword matching selects a registry entry; this makes the policy easy to inspect and test.
+2. **LLM-powered routing:** with `--live`, the model returns a structured `RoutingDecision`; the application validates the proposed ID and confidence before dispatch.
+3. **Production pattern:** keep authorization and allow-list enforcement in application code, then add telemetry, evaluation, rate limits, and a human/generalist fallback. The lesson demonstrates the core safety boundary, not a complete production router.
+
+The default demo is offline. `--live` invokes the configured model for both routing and the selected specialist's response.
 
 ## Run
 

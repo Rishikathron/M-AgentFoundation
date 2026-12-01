@@ -18,9 +18,18 @@ public static class AIClients
 {
     public static AIConfig Config { get; } = AIConfig.Load();
 
-    private static OpenAIClient CreateOpenAIClient() => new(
-        new ApiKeyCredential(Config.ApiKey),
-        new OpenAIClientOptions { Endpoint = Config.Endpoint, NetworkTimeout = TimeSpan.FromMinutes(3) });
+    private static OpenAIClient CreateOpenAIClient()
+    {
+        if (string.IsNullOrWhiteSpace(Config.ApiKey))
+        {
+            throw new InvalidOperationException(
+                "OPENROUTER_API_KEY is required for live model calls. Set it with user secrets or the environment variable.");
+        }
+
+        return new OpenAIClient(
+            new ApiKeyCredential(Config.ApiKey),
+            new OpenAIClientOptions { Endpoint = Config.Endpoint, NetworkTimeout = TimeSpan.FromMinutes(3) });
+    }
 
     /// <summary>True unless MAF_NO_CACHE=1. See <see cref="FileResponseCache"/>.</summary>
     public static bool CacheEnabled { get; } = Environment.GetEnvironmentVariable("MAF_NO_CACHE") != "1";

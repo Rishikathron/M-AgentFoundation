@@ -4,6 +4,8 @@
 
 Building an agent and **making it available** to users and other services are different jobs. This lesson turns agents into a web service that you host yourself (App Service, Container Apps, AKS, a VM…).
 
+**Package status:** the OpenAI-compatible hosting endpoints use `Microsoft.Agents.AI.Hosting.OpenAI` `1.28.0-alpha.261106.1`. It is an alpha integration package; pin the version and revalidate endpoint behavior on upgrades.
+
 ## What this lesson teaches
 
 | Demo | Concept | Key API |

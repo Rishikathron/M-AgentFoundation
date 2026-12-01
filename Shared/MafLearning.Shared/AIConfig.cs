@@ -3,7 +3,8 @@ using Microsoft.Extensions.Configuration;
 namespace MafLearning.Shared;
 
 /// <summary>
-/// Endpoint, model and API key for every lesson.
+/// Endpoint/model settings and an optional API key for every lesson. The API key is
+/// required only when a configured live model client is created.
 /// Load order (later wins):
 ///   1. MafStarterChat/appsettings.json (section "AI") - non-secret defaults only, never the key
 ///   2. User secrets of MafStarterChat - where the API key lives on a dev machine
@@ -34,18 +35,13 @@ public sealed record AIConfig(Uri Endpoint, string Model, string EmbeddingModel,
 
         string? endpoint = config["AI:Endpoint"];
         string? model = config["AI:Model"];
-        string? apiKey = config["OPENROUTER_API_KEY"] ?? config["AI:OPENROUTER_API_KEY"];
+        string apiKey = (config["OPENROUTER_API_KEY"] ?? config["AI:OPENROUTER_API_KEY"])?.Trim() ?? string.Empty;
 
         if (!Uri.TryCreate(endpoint, UriKind.Absolute, out Uri? uri) || uri.Scheme != Uri.UriSchemeHttps)
             throw new InvalidOperationException("AI:Endpoint must be an absolute HTTPS URL.");
         if (string.IsNullOrWhiteSpace(model))
             throw new InvalidOperationException("AI:Model is missing.");
-        if (string.IsNullOrWhiteSpace(apiKey))
-            throw new InvalidOperationException(
-                "OPENROUTER_API_KEY is not set. Run: dotnet user-secrets set OPENROUTER_API_KEY \"<key>\" --project MafStarterChat " +
-                "(or set the OPENROUTER_API_KEY environment variable). Never put the key in appsettings.json.");
-
-        return new AIConfig(uri, model.Trim(), config["AI:EmbeddingModel"] ?? DefaultEmbeddingModel, apiKey.Trim(),
+        return new AIConfig(uri, model.Trim(), config["AI:EmbeddingModel"] ?? DefaultEmbeddingModel, apiKey,
             config["AI:FallbackModel"] ?? DefaultFallbackModel, config["AI:VisionModel"] ?? DefaultVisionModel);
     }
 }

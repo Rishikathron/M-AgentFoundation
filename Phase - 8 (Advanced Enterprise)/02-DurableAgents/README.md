@@ -31,10 +31,11 @@ The **Durable Task extension** (`Microsoft.Agents.AI.DurableTask`) gives you all
 docker run -d --name maf-dts -p 8080:8080 -p 8082:8082 mcr.microsoft.com/dts/dts-emulator:latest
 cd "C:\Rishwanth\Pracs\Dot_Net\M-Agent Framework"
 dotnet run --project "Phase - 8 (Advanced Enterprise)\02-DurableAgents"
+dotnet run --project "Phase - 8 (Advanced Enterprise)\02-DurableAgents" -- --live
 ```
 
 - Open the dashboard at **http://localhost:8082** to inspect orchestrations, their history, and agent entities.
-- The agents use an offline fake LLM. To use a real model, swap `Fake(...)` in `DurableHost.cs` for `AIClients.CreateChatClient()`.
+- The default uses scripted agents so the durability mechanics are repeatable and free. `--live` runs the concierge, writer, editor and reviewers against the configured model; those calls consume provider quota and their outputs can vary. The retryable activity and worker-failure scenario remain deterministic infrastructure demonstrations.
 - Override the scheduler with `DURABLE_TASK_SCHEDULER_CONNECTION_STRING`.
 
 ## Rules of orchestration code

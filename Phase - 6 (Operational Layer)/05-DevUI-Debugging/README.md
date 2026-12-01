@@ -2,6 +2,8 @@
 
 > Part of the MAF learning path. See the [roadmap](../../README.md) and [API cheat sheet](../../CHEATSHEET.md).
 
+**Package status:** `Microsoft.Agents.AI.DevUI` is `1.28.0-preview.261106.1`, and its OpenAI Responses hosting integration is `1.28.0-alpha.261106.1`. These are prerelease packages; keep DevUI development-only and revalidate on upgrades.
+
 "Why did the agent say *that*?" To answer it you need to see four things:
 - what the model **received**
 - what the conversation **stores**

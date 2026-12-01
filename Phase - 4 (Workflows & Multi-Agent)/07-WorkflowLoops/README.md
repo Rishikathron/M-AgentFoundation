@@ -7,9 +7,9 @@
 - Workflow cycles are ordinary back-edges; each loop trip advances a super-step.
 - Per-run, checkpointable loop counters use workflow state, not executor fields.
 - Natural completion vs. `RequestHaltAsync` and a mandatory maximum-iteration guard.
-- A reflection pattern with writer/critic agents, deterministic checks before judge-model calls, and a hard token-cost limit.
+- A reflection pattern with writer/critic agents, deterministic checks before judge-model calls, and a hard maximum-round limit. This bounds the number of model calls; it is not a strict dollar/token budget.
 
-The binary-search example is offline. The model-backed writer/critic loop is opt-in because it uses the configured model.
+The binary-search example is a deterministic workflow-mechanics baseline, not an LLM reasoning demo. The model-backed writer/critic loop is genuine LLM-driven reflection and is opt-in because it uses the configured model.
 
 ## Run
 

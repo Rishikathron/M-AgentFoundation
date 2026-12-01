@@ -2,6 +2,8 @@
 
 > Part of the MAF learning path for Semantic Kernel developers. See the [roadmap](../../README.md) and [API cheat sheet](../../CHEATSHEET.md).
 
+**Package status:** this hosted sample uses `Microsoft.Agents.AI.Hosting` `1.28.0-preview.261106.1`. It is preview; pin the version and revalidate on upgrades.
+
 ## What this lesson teaches
 
 **The LLM is not a security boundary.** Identity, permissions and tenant come from server code, never from the prompt or from tool arguments the model fills in.
